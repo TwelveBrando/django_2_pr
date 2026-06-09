@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лиственница | Поставщики</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, Helvetica, sans-serif; background: #e6e6e6; min-height: 100vh; display: flex; flex-direction: column; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 15px; }
+        header { background: #fff; padding: 15px 0; }
+        .logo { font-size: 18px; color: #a36a32; text-decoration: none; display: inline-block; margin-bottom: 10px; }
+        .nav { display: flex; flex-wrap: wrap; gap: 25px; align-items: center; }
+        .nav a { color: #222; text-decoration: none; font-size: 14px; }
+        .nav a:hover { text-decoration: underline; }
+        main { background: #f5f5f5; padding: 30px 0; flex: 1; }
+        h1 { font-size: 22px; font-weight: normal; margin-bottom: 20px; }
+        .page-links { margin-bottom: 20px; }
+        .page-links a { color: #39ac44; text-decoration: none; margin-right: 25px; font-size: 14px; }
+        .page-links a:hover { text-decoration: underline; }
+        ul { list-style: none; }
+        li { background: #fff; padding: 15px; margin-bottom: 10px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+        .item-link { text-decoration: none; color: inherit; display: flex; gap: 15px; align-items: center; flex: 1; }
+        .item-link:hover .item-name { text-decoration: underline; }
+        .item-photo { width: 80px; height: 60px; object-fit: cover; background: #d9d2c5; }
+        .item-name { color: #222; }
+        .item-actions a { color: #39ac44; text-decoration: none; font-size: 12px; margin-right: 10px; }
+        .item-actions a:hover { text-decoration: underline; }
+        footer { background: #fff; padding: 15px 0; font-size: 12px; color: #666; text-align: center; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+                <div class="logo">Лиственница</div>
+        <div class="nav">
+            <a href="/main/">Главная</a>
+            <a href="/about_company/">О компании</a>
+            <a href="/products/">Товары</a>
+            <a href="/grades/">Сорта</a>
+            <a href="/providers/">Поставщики</a>
+            <a href="/sizes/">Размеры</a>
+            <a href="/basket/">Корзина</a>
+        </div>
+    </div>
+</header>
+<main>
+    <div class="container">
+        <h1>Поставщики</h1>
+        <div class="page-links">
+            <a href="{% url 'provider_create' %}">Добавить поставщика</a>
+        </div>
+        <ul>
+            {% for provider in provider_list %}
+            <li>
+                <a class="item-link" href="{% url 'provider_detail' provider.pk %}">
+                    {% if provider.photo_logo %}
+                    <img class="item-photo" src="{{ provider.photo_logo.url }}" alt="{{ provider.name }}">
+                    {% else %}
+                    <div class="item-photo"></div>
+                    {% endif %}
+                    <span class="item-name">{{ provider.name }}</span>
+                </a>
+                <span>Рейтинг: {{ provider.rating }}</span>
+                <span class="item-actions">
+                    <a href="{% url 'provider_detail' provider.pk %}">Подробнее</a>
+                    <a href="{% url 'provider_update' provider.pk %}">Редактировать</a>
+                    <a href="{% url 'provider_delete' provider.pk %}">Удалить</a>
+                </span>
+            </li>
+            {% empty %}
+            <li>Поставщики пока не добавлены. <a href="{% url 'provider_create' %}">Добавить первого поставщика</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</main>
+<footer>
+        <div class="container">Лиственница. Доставка по региону.</div>
+</footer>
+</body>
+</html>
